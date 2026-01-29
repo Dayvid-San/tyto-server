@@ -11,17 +11,17 @@ import java.util.Optional;
 @Service 
 public class MemberService {
 
-    private final MemberRepository MemberRepository;
+    private final MemberRepository memberRepository;
 
-    public MemberService(MemberRepository MemberRepository) {
-        this.MemberRepository = MemberRepository;
+    public MemberService(MemberRepository memberRepository) {
+        this.memberRepository = memberRepository;
     }
 
  
     @Transactional 
     public Member updateMemberXP(XpUpdateDto dto) {
         
-        Member member = MemberRepository.findByidDiscord(dto.getIdDiscord())
+        Member member = memberRepository.findByIdDiscord(dto.getIdDiscord())
                 .orElseGet(() -> {
                     Member newMember = new Member();
                     newMember.setIdDiscord(dto.getIdDiscord());
@@ -33,11 +33,11 @@ public class MemberService {
         String novoCargo = calcularCargo(dto.getNovoXpTotal());
         member.setCargo(novoCargo);
 
-        return MemberRepository.save(member);
+        return memberRepository.save(member);
     }
 
     public Optional<Member> buscarMembroPorIdDiscord(String idDiscord) {
-        return MemberRepository.findByidDiscord(idDiscord);
+        return memberRepository.findByIdDiscord(idDiscord);
     }
 
 

@@ -1,17 +1,22 @@
 package tyto.club.tyto.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Member {
-
-    public void setIdDiscord(String idDiscord) {
-        throw new UnsupportedOperationException("Unimplemented method 'setIdDiscord'");
-    }
-
-    public void setCargo(String novoCargo) {
-        throw new UnsupportedOperationException("Unimplemented method 'setCargo'");
-    }
-
-    public void setXp(Long novoXpTotal) {
-        throw new UnsupportedOperationException("Unimplemented method 'setXp'");
-    }
-    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String idDiscord;
+    private String cargo;
+    private Long xp;
 }

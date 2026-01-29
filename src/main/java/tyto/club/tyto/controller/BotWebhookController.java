@@ -2,6 +2,7 @@ package tyto.club.tyto.controller;
 
 import tyto.club.tyto.dto.XpUpdateDto;
 import tyto.club.tyto.service.MemberService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 public class BotWebhookController {
     
     private final MemberService memberService;
+
+    @Value("${bot.token}")
+    private String botToken;
 
     public BotWebhookController(MemberService memberService) {
         this.memberService = memberService;
@@ -30,7 +34,6 @@ public class BotWebhookController {
     }
 
     private boolean isValidBotToken(String token) {
-        String segredoCorreto = "SEGREDO_DEFINIDO_NO_PROPERTIES"; 
-        return segredoCorreto.equals(token);
+        return this.botToken.equals(token);
     }
 }
